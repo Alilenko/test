@@ -1,0 +1,14 @@
+Question (Frage),Slug,Answer (Antwort),Order (Sortierung),Page (Seite),Service (Leistung),Hinweis
+Welche Arbeiten übernimmt Strobl?,massivbau-welche-arbeiten,"Wir übernehmen Massivbau, Holzbau und Sanierungen. Dazu gehören zum Beispiel Rohbauten, Dachstühle und Dacharbeiten. Auf Wunsch bauen wir auch schlüsselfertig.",1,,Massivbau,Neu
+Gehören Planung und Statik zu Ihrem Angebot?,massivbau-planung-statik,,2,,Massivbau,ANTWORT FEHLT – in Figma steht ein Platzhalter
+Was muss ich zum Erstgespräch mitbringen?,massivbau-erstgespraech-mitbringen,"Bauort, Grundrisse und Schnitte sind ein guter Anfang. Wenn Sie schon eine Statik oder ein Bodengutachten haben, schicken Sie es gern mit.",5,,Massivbau,"Ersetzt „Welche Unterlagen helfen beim Erstgespräch?“, Antwort übernommen"
+Ist Sanierputz eine Abdichtung?,sanierung-sanierputz-abdichtung,,3,,Sanierung,ANTWORT FEHLT – in Figma steht ein Platzhalter
+Gibt es Förderung für energetische Sanierung?,sanierung-foerderung,,5,,Sanierung,ANTWORT FEHLT – in Figma steht ein Platzhalter
+Was ist Holzständerbau?,holzbau-was-ist-holzstaenderbau,,1,,Zimmerei & Holzbau,ANTWORT FEHLT – in Figma steht ein Platzhalter; ersetzt „Baut Strobl in Holzständerbauweise?“
+Brauche ich eine Genehmigung für die Aufstockung?,holzbau-genehmigung-aufstockung,,5,,Zimmerei & Holzbau,ANTWORT FEHLT – in Figma steht ein Platzhalter
+Kann ich Arbeiten selbst übernehmen?,schluesselfertig-arbeiten-selbst-uebernehmen,"Ja. Wir besprechen, welche Arbeiten wir übernehmen und welche Sie selbst ausführen oder vergeben. Dabei klären wir auch die Übergänge.",2,,Schlüsselfertiges Bauen,"Ersetzt „Kann ich einzelne Arbeiten selbst vergeben?“, Antwort übernommen"
+Wer ist bei Strobl für mich zuständig?,schluesselfertig-wer-zustaendig,"Das hängt von Bauweise und Leistungsumfang ab. Wir klären die Zuständigkeit, wenn wir Ihr Vorhaben besprechen.",3,,Schlüsselfertiges Bauen,"Ersetzt „Wer ist bei Strobl für meinen Auftrag zuständig?“, Antwort übernommen"
+Arbeiten Sie mit meinem Architekten zusammen?,schluesselfertig-architekt-zusammenarbeit,Ja. Wir können mit Ihrem Architekten zusammenarbeiten und vorhandene Entwürfe einbeziehen.,4,,Schlüsselfertiges Bauen,"Ersetzt „Kann mein Architekt eingebunden werden?“, Antwort übernommen"
+Welche Projekte zeigen Sie hier?,referenzen-welche-projekte,Bauten und Sanierungen der Strobl Bau GmbH und der Zimmerei und Holzbau Strobl aus der Region. Mit den Filtern oben grenzen Sie die Auswahl ein.,1,Referenzen,,Neu
+Wo sehe ich mehr zu einem Projekt?,referenzen-mehr-zum-projekt,"Jede Karte öffnet die Projektseite mit Aufgabe, unseren Arbeiten und weiteren Bildern.",2,Referenzen,,Neu
+Was brauchen Sie für eine erste Anfrage?,referenzen-erste-anfrage,"Nennen Sie uns den Bauort, die gewünschten Arbeiten und wie weit Ihre Planung ist. Für den Einstieg reicht eine kurze Beschreibung.",5,Referenzen,,Neu
