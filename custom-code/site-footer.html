@@ -1,13 +1,8 @@
-<!-- Site settings → Custom code → Footer code (before </body>) -->
-
-<!-- Scroll animations: .animate-zoom-in / .animate-fade-in / .animate-fade-in-up,
-     optional data-animate-delay="200" (ms). Styles live in the Global / Styles embed. -->
 <script>
 (() => {
   const START_CLASS = 'is-animate-start';
   const elements = document.querySelectorAll('.animate-zoom-in, .animate-fade-in, .animate-fade-in-up');
 
-  // Without IntersectionObserver or with reduced motion the content simply stays visible.
   if (!elements.length || !('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -20,8 +15,6 @@
     const delay = getDelay(el);
     if (delay) {
       el.style.transitionDelay = `${delay}ms`;
-      // Drop the inline delay once the entrance transition is over, so later
-      // transitions on the element (e.g. hover) are not delayed.
       const clearDelay = (event) => {
         if (event.target !== el) return;
         el.style.transitionDelay = '';
@@ -49,7 +42,6 @@
 })();
 </script>
 
-<!-- Navbar: .is-scrolled once the page is scrolled more than 50px (styles in Global / Styles) -->
 <script>
 (() => {
   const nav = document.querySelector('.navbar_component');
@@ -62,12 +54,8 @@
 })();
 </script>
 
-<!-- Navbar dropdowns: the parent text stays a normal link, the "+" icon is the submenu button.
-     Webflow keeps handling open/close, Arrow keys and outside clicks; this script only moves
-     the button semantics from the toggle wrapper to the icon and returns focus on Escape. -->
 <script>
 (() => {
-  // Attributes Webflow puts on .w-dropdown-toggle (on init and on every open/close).
   const TOGGLE_ATTRS = ['role', 'tabindex', 'aria-haspopup', 'aria-expanded', 'aria-controls'];
 
   const isRendered = (el) => el.getClientRects().length > 0;
@@ -85,9 +73,6 @@
     icon.setAttribute('aria-label', `Untermenü ${link.textContent.trim()}`);
     icon.setAttribute('aria-expanded', 'false');
 
-    // Mirror Webflow's state onto the icon and keep the wrapper free of button semantics
-    // (a link inside a role="button" is a nested-interactive error). Watching the attributes
-    // also covers a Webflow re-init, which adds them again.
     const sync = () => {
       const expanded = toggle.getAttribute('aria-expanded');
       const controls = toggle.getAttribute('aria-controls') || list.id;
@@ -100,21 +85,15 @@
     sync();
     new MutationObserver(sync).observe(toggle, { attributes: true, attributeFilter: TOGGLE_ATTRS });
 
-    // Enter/Space on the link must not reach Webflow's toggle handler (it calls preventDefault),
-    // so the link navigates like any other link. Enter/Space on the icon still bubble to Webflow.
     link.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
     });
 
-    // Escape: Webflow closes a dropdown it opened and focuses the toggle wrapper, which is no longer
-    // focusable, so focus moves to the submenu button (mobile) or the parent link (desktop, icon
-    // hidden). On desktop the list is also shown by CSS on :hover / :focus-within; data-dismissed
-    // hides it (Global / Styles) until both pointer and focus have left the dropdown.
     dropdown.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
       const focusInList = list.contains(document.activeElement);
-      if (!focusInList && !isRendered(list)) return; // nothing open here: let the navbar handle it
-      event.stopPropagation(); // an outer dropdown must not react to the same Escape
+      if (!focusInList && !isRendered(list)) return;
+      event.stopPropagation();
       dropdown.dataset.dismissed = '';
       if (focusInList) (isRendered(icon) ? icon : link).focus();
     });
@@ -132,8 +111,6 @@
   const init = () => {
     document.querySelectorAll('.navbar_component .w-dropdown-toggle').forEach(enhance);
 
-    // Escape also hides a list revealed only by hover while focus is elsewhere (WCAG 1.4.13).
-    // Escapes from inside a dropdown are handled above and do not reach the document.
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
       document.querySelectorAll('.navbar_component .w-dropdown:hover').forEach((dropdown) => {
@@ -142,7 +119,6 @@
     });
   };
 
-  // Run after Webflow's dropdown module has set up the toggles.
   window.Webflow = window.Webflow || [];
   window.Webflow.push(init);
 })();

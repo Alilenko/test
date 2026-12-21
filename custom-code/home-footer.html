@@ -1,93 +1,153 @@
-<!-- Home page → Page settings → Custom code → Before </body> tag
-     (the Inside <head> tag field keeps: <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>) -->
-
-<!-- Swiper 14.5.0 -->
-<script src="https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.js"
+<script defer src="https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.js"
         integrity="sha384-rnalo01fNoZA3sGRvx+gKm85r3QtYc3t9NxUIBih/L+zZ37kxQY8Ry8lRB5+GDyQ"
         crossorigin="anonymous"></script>
 
-<!-- Hero slider (CMS "Home Slides") -->
 <script>
-window.addEventListener('load', () => {
+document.addEventListener('DOMContentLoaded', () => {
   const slider = document.querySelector('.home-hero_slider');
-  if (!slider || typeof Swiper === 'undefined') return;
+  if (!slider || slider.swiper) return;
 
-  const section = slider.closest('.section_home-hero') || document;
+  const section = slider.closest('.section_home-hero') || slider.parentElement;
+  const nextEl = section.querySelector('.home-hero_arrow.is-next');
+  const prevEl = section.querySelector('.home-hero_arrow.is-prev');
   const slideCount = slider.querySelectorAll('.home-hero_slide').length;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  new Swiper(slider, {
+  if (slideCount < 2 || typeof Swiper === 'undefined') {
+    [nextEl, prevEl].forEach((el) => {
+      if (el) el.style.display = 'none';
+    });
+    return;
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const autoplay = !reducedMotion;
+
+  const swiper = new Swiper(slider, {
     wrapperClass: 'home-hero_list',
     slideClass: 'home-hero_slide',
     effect: 'fade',
     fadeEffect: { crossFade: true },
-    loop: slideCount > 1,
+    loop: true,
     speed: reducedMotion ? 0 : 1000,
-    autoplay: slideCount > 1 && !reducedMotion ? { delay: 7000, disableOnInteraction: false } : false,
-    navigation: {
-      nextEl: section.querySelector('.home-hero_arrow.is-next'),
-      prevEl: section.querySelector('.home-hero_arrow.is-prev'),
+    autoplay: autoplay ? { delay: 7000, disableOnInteraction: false } : false,
+    navigation: { nextEl, prevEl },
+    keyboard: { enabled: true, pageUpDown: false },
+    a11y: {
+      prevSlideMessage: 'Vorheriges Bild',
+      nextSlideMessage: 'Nächstes Bild',
+      containerRoleDescriptionMessage: 'Karussell',
+      itemRoleDescriptionMessage: 'Folie',
     },
-    keyboard: { enabled: true },
-    a11y: { enabled: true, prevSlideMessage: 'Vorheriges Bild', nextSlideMessage: 'Nächstes Bild' },
-    watchOverflow: true,
   });
+
+  const nav = document.querySelector('.navbar_component');
+  if (nav) {
+    nav.addEventListener('focusin', () => swiper.keyboard.disable());
+    nav.addEventListener('focusout', () => swiper.keyboard.enable());
+  }
+
+  if (autoplay) {
+    section.addEventListener('focusin', (event) => {
+      if (event.target.matches(':focus-visible')) swiper.autoplay.stop();
+    });
+    section.addEventListener('focusout', (event) => {
+      if (!section.contains(event.relatedTarget) && !swiper.autoplay.running) swiper.autoplay.start();
+    });
+  }
 });
 </script>
 
-<!-- Home map (CMS "Orte & Berge"): positions from data-x / data-y, tooltips open on click -->
 <script>
 (() => {
-  const points = document.querySelectorAll('.home-map_poi');
+  const points = Array.from(document.querySelectorAll('.home-map_poi'));
   if (!points.length) return;
 
-  const closeAll = () => {
-    points.forEach((point) => {
-      point.classList.remove('is-open');
-      const marker = point.querySelector('.home-map_marker');
-      if (marker) marker.setAttribute('aria-expanded', 'false');
-    });
+  let openPoint = null;
+
+  const toPercent = (value) => {
+    const number = Number.parseFloat(value);
+    return Number.isFinite(number) && number >= 0 && number <= 100 ? number : null;
   };
 
-  points.forEach((point) => {
-    const x = parseFloat(point.getAttribute('data-x'));
-    const y = parseFloat(point.getAttribute('data-y'));
-    if (!Number.isNaN(x)) point.style.left = `${x}%`;
-    if (!Number.isNaN(y)) point.style.top = `${y}%`;
+  const close = () => {
+    if (!openPoint) return;
+    openPoint.classList.remove('is-open');
+    openPoint.querySelector('.home-map_marker').setAttribute('aria-expanded', 'false');
+    openPoint = null;
+  };
 
+  const open = (point, marker) => {
+    close();
+    openPoint = point;
+    point.classList.add('is-open');
+    marker.setAttribute('aria-expanded', 'true');
+  };
+
+  points.forEach((point, index) => {
     const marker = point.querySelector('.home-map_marker');
-    if (!marker) return;
+    const tooltip = point.querySelector('.home-map_tooltip');
+    const x = toPercent(point.dataset.x);
+    const y = toPercent(point.dataset.y);
+
+    if (x === null || y === null || !marker) {
+      point.style.display = 'none';
+      return;
+    }
+    point.style.left = `${x}%`;
+    point.style.top = `${y}%`;
+
     marker.setAttribute('aria-expanded', 'false');
-    marker.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const willOpen = !point.classList.contains('is-open');
-      closeAll();
-      if (willOpen) {
-        point.classList.add('is-open');
-        marker.setAttribute('aria-expanded', 'true');
-      }
+    if (tooltip) {
+      if (!tooltip.id) tooltip.id = `home-map-tooltip-${index + 1}`;
+      marker.setAttribute('aria-controls', tooltip.id);
+    }
+
+    point.addEventListener('mouseleave', () => {
+      if (!point.contains(document.activeElement)) delete point.dataset.dismissed;
+    });
+    point.addEventListener('focusout', (event) => {
+      if (!point.contains(event.relatedTarget) && !point.matches(':hover')) delete point.dataset.dismissed;
     });
   });
 
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.home-map_poi')) closeAll();
+  document.addEventListener('click', (event) => {
+    const marker = event.target.closest('.home-map_marker');
+    const point = marker && marker.closest('.home-map_poi');
+    if (!point) {
+      if (!event.target.closest('.home-map_poi')) close();
+      return;
+    }
+    delete point.dataset.dismissed;
+    if (point === openPoint) close();
+    else open(point, marker);
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    closeAll();
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
     const active = document.activeElement;
-    if (active && active.closest && active.closest('.home-map_poi')) active.blur();
+    const focusPoint = active && active.closest ? active.closest('.home-map_poi') : null;
+    const targets = new Set([openPoint, focusPoint, ...points.filter((point) => point.matches(':hover'))]);
+    targets.delete(null);
+    if (!targets.size) return;
+
+    targets.forEach((point) => {
+      point.dataset.dismissed = '';
+    });
+    close();
+    if (focusPoint && !active.matches('.home-map_marker')) {
+      focusPoint.querySelector('.home-map_marker').focus();
+    }
   });
 })();
 </script>
 
-<!-- Home steps (Erlebnisse / Region / Unterkünfte cards): first click opens a card on desktop -->
 <script>
 (() => {
   const mobile = window.matchMedia('(max-width: 767px)');
 
   document.querySelectorAll('.home-steps_component').forEach((component) => {
     const items = Array.from(component.querySelectorAll('.home-steps_item'));
+    if (items.length < 2) return;
     let current = 0;
 
     const setActive = (index) => {
@@ -96,23 +156,17 @@ window.addEventListener('load', () => {
     };
 
     items.forEach((item, i) => {
-      item.addEventListener('click', (e) => {
-        if (mobile.matches || current === i) return;
-        e.preventDefault();
+      item.addEventListener('click', (event) => {
+        if (mobile.matches || i === current) return;
+        event.preventDefault();
         setActive(i);
       });
-      item.addEventListener('focusin', (e) => {
-        if (mobile.matches || current === i) return;
-        const target = e.target;
-        if (target.matches && target.matches(':focus-visible')) {
-          setActive(i);
-          component.scrollLeft = 0;
-        }
+      item.addEventListener('focusin', (event) => {
+        if (!mobile.matches && i !== current && event.target.matches(':focus-visible')) setActive(i);
       });
     });
 
     setActive(0);
-    component.addEventListener('scroll', () => { component.scrollLeft = 0; });
   });
 })();
 </script>
