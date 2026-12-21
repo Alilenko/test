@@ -44,7 +44,7 @@
   if (!nav || 'scrollInit' in nav.dataset) return;
   nav.dataset.scrollInit = 'true';
 
-  const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 50);
+  const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 150);
   update();
   window.addEventListener('scroll', update, { passive: true });
 })();
