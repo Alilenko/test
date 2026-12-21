@@ -16,13 +16,8 @@
     if (delay) el.style.transitionDelay = `${delay}ms`;
     el.classList.remove(START_CLASS);
     if (!delay) return;
-
-    const transitions = typeof el.getAnimations === 'function'
-      ? el.getAnimations().filter((animation) => 'transitionProperty' in animation)
-      : [];
-    Promise.allSettled(transitions.map((transition) => transition.finished)).then(() => {
-      el.style.transitionDelay = '';
-    });
+    void getComputedStyle(el).opacity;
+    el.style.transitionDelay = '';
   };
 
   const observer = new IntersectionObserver((entries) => {
