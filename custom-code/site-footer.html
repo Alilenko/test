@@ -1,94 +1,126 @@
 <!-- Site settings → Custom code → Footer code (before </body>) -->
 
-<!-- Scroll animations: .animate-zoom-in / .animate-fade-in / .animate-fade-in-up
+<!-- Scroll animations: .animate-zoom-in / .animate-fade-in / .animate-fade-in-up,
      optional data-animate-delay="200" (ms). Styles live in the Global / Styles embed. -->
 <script>
 (() => {
-  const selector = '.animate-zoom-in, .animate-fade-in, .animate-fade-in-up';
-  const startClass = 'is-animate-start';
-  if (!('IntersectionObserver' in window)) return;
+  const START_CLASS = 'is-animate-start';
+  const elements = document.querySelectorAll('.animate-zoom-in, .animate-fade-in, .animate-fade-in-up');
+
+  // Without IntersectionObserver or with reduced motion the content simply stays visible.
+  if (!elements.length || !('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const elements = document.querySelectorAll(selector);
-  if (!elements.length) return;
+  const getDelay = (el) => {
+    const delay = Number.parseInt(el.dataset.animateDelay, 10);
+    return Number.isFinite(delay) && delay > 0 ? delay : 0;
+  };
+
+  const reveal = (el) => {
+    const delay = getDelay(el);
+    if (delay) {
+      el.style.transitionDelay = `${delay}ms`;
+      // Drop the inline delay once the entrance transition is over, so later
+      // transitions on the element (e.g. hover) are not delayed.
+      const clearDelay = (event) => {
+        if (event.target !== el) return;
+        el.style.transitionDelay = '';
+        el.removeEventListener('transitionend', clearDelay);
+        el.removeEventListener('transitioncancel', clearDelay);
+      };
+      el.addEventListener('transitionend', clearDelay);
+      el.addEventListener('transitioncancel', clearDelay);
+    }
+    el.classList.remove(START_CLASS);
+  };
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      const el = entry.target;
-      observer.unobserve(el);
-      const delay = parseInt(el.getAttribute('data-animate-delay'), 10) || 0;
-      void el.offsetWidth;
-      if (delay) el.style.transitionDelay = `${delay}ms`;
-      el.classList.remove(startClass);
-      setTimeout(() => { el.style.transitionDelay = ''; }, delay + 2100);
+      observer.unobserve(entry.target);
+      reveal(entry.target);
     });
-  }, { threshold: 0 });
+  });
 
   elements.forEach((el) => {
-    el.classList.add(startClass);
+    el.classList.add(START_CLASS);
     observer.observe(el);
   });
 })();
 </script>
 
-<!-- Navbar: .is-scrolled after 50px of scrolling (styles in Global / Styles) -->
+<!-- Navbar: .is-scrolled once the page is scrolled more than 50px (styles in Global / Styles) -->
 <script>
 (() => {
   const nav = document.querySelector('.navbar_component');
-  if (!nav) return;
+  if (!nav || nav.dataset.scrollInit) return;
+  nav.dataset.scrollInit = '';
+
   const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 50);
   update();
   window.addEventListener('scroll', update, { passive: true });
 })();
 </script>
 
-<!-- Navbar accessibility: the parent text is a plain link, the "+" icon is the submenu button;
-     a click on the dark mobile backdrop closes the menu -->
+<!-- Navbar dropdowns: the parent text stays a normal link, the "+" icon is the submenu button.
+     Webflow keeps handling open/close, Arrow keys and outside clicks; this script only moves
+     the button semantics from the toggle wrapper to the icon and returns focus on Escape. -->
 <script>
 (() => {
-  const init = () => {
-    document.querySelectorAll('.navbar_component .w-dropdown-toggle').forEach((toggle) => {
-      const link = toggle.querySelector('a');
-      const icon = toggle.querySelector('.navbar_dropdown-icon');
-      if (!link || !icon || toggle.dataset.a11y) return;
-      toggle.dataset.a11y = '1';
+  // Attributes Webflow puts on .w-dropdown-toggle (on init and on every open/close).
+  const TOGGLE_ATTRS = ['role', 'tabindex', 'aria-haspopup', 'aria-expanded', 'aria-controls'];
 
-      const listId = toggle.getAttribute('aria-controls');
-      ['role', 'tabindex', 'aria-haspopup', 'aria-expanded', 'aria-controls']
-        .forEach((name) => toggle.removeAttribute(name));
+  const isRendered = (el) => el.getClientRects().length > 0;
 
-      icon.setAttribute('role', 'button');
-      icon.setAttribute('tabindex', '0');
-      icon.setAttribute('aria-label', `Untermenü ${link.textContent.trim()}`);
-      if (listId) icon.setAttribute('aria-controls', listId);
+  const enhance = (toggle) => {
+    const dropdown = toggle.parentElement;
+    const link = toggle.querySelector('a');
+    const icon = toggle.querySelector('.navbar_dropdown-icon');
+    const list = dropdown && dropdown.querySelector(':scope > .w-dropdown-list');
+    if (!link || !icon || !list || toggle.dataset.a11yInit) return;
+    toggle.dataset.a11yInit = '';
 
-      const syncExpanded = () => {
-        icon.setAttribute('aria-expanded', toggle.classList.contains('w--open') ? 'true' : 'false');
-      };
-      syncExpanded();
-      new MutationObserver(syncExpanded).observe(toggle, { attributes: true, attributeFilter: ['class'] });
+    icon.setAttribute('role', 'button');
+    icon.setAttribute('tabindex', '0');
+    icon.setAttribute('aria-label', `Untermenü ${link.textContent.trim()}`);
+    icon.setAttribute('aria-expanded', 'false');
 
-      link.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') e.stopPropagation();
+    // Mirror Webflow's state onto the icon and keep the wrapper free of button semantics
+    // (a link inside a role="button" is a nested-interactive error). Watching the attributes
+    // also covers a Webflow re-init, which adds them again.
+    const sync = () => {
+      const expanded = toggle.getAttribute('aria-expanded');
+      const controls = toggle.getAttribute('aria-controls') || list.id;
+      if (expanded !== null) icon.setAttribute('aria-expanded', expanded);
+      if (controls) icon.setAttribute('aria-controls', controls);
+      TOGGLE_ATTRS.forEach((name) => {
+        if (toggle.hasAttribute(name)) toggle.removeAttribute(name);
       });
-      toggle.parentNode.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') setTimeout(() => link.focus());
-      });
+    };
+    sync();
+    new MutationObserver(sync).observe(toggle, { attributes: true, attributeFilter: TOGGLE_ATTRS });
+
+    // Enter/Space on the link must not reach Webflow's toggle handler (it calls preventDefault),
+    // so the link navigates like any other link. Enter/Space on the icon still bubble to Webflow.
+    link.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
     });
 
-    document.querySelectorAll('.navbar_component').forEach((nav) => {
-      if (nav.dataset.backdrop) return;
-      nav.dataset.backdrop = '1';
-      nav.addEventListener('click', (e) => {
-        if (e.target !== nav) return;
-        const button = nav.querySelector('.w-nav-button.w--open');
-        if (button) button.click();
-      });
+    // Webflow closes the dropdown on Escape and focuses the toggle wrapper, which is no longer
+    // focusable. Move focus to the submenu button (mobile) or the parent link (desktop, icon hidden).
+    dropdown.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !list.contains(document.activeElement)) return;
+      event.stopPropagation(); // an outer dropdown must not take the focus again
+      (isRendered(icon) ? icon : link).focus();
     });
   };
 
+  const init = () => {
+    document.querySelectorAll('.navbar_component .w-dropdown-toggle').forEach(enhance);
+  };
+
+  // Run after Webflow's dropdown module has set up the toggles.
   window.Webflow = window.Webflow || [];
-  window.Webflow.push(() => setTimeout(init));
+  window.Webflow.push(init);
 })();
 </script>
