@@ -11,3 +11,11 @@
 | dreilaendereck-bayerischer-wald_ausflugsziele_thumb_900x1125.jpg | Ausflugsziele | /erlebnisse/ausflugsziele/ | Ausflugsziel in der Nähe - Prag in Tschechien |
 | dreilaendereck-bayerischer-wald_brotzeit_thumb_900x1125.jpg | Kulinarische Erlebnisse | /erlebnisse/kulinarik/ | Bayerische Brotzeit im Dreiländereck Bayerischer Wald |
 | adalbert-stifter-museum_thumb_900x1125.jpg | Kultur Erlebnisse | /erlebnisse/kultur/ | Blick ins Adalbert-Stifter-Museum |
+
+## Hero
+
+| Файл | Де | Alt |
+|---|---|---|
+| rad-e-bike-touren-dreilaendereck-bayerischer-wald-scaled.jpg (2560×1706) | Page Hero (Compact) на Erlebnisse | Familie sitzt auf einer Bank am Wald und studiert eine Karte vom Bayerischen Wald |
+
+Це те саме фото, що друге в Image Strip на головній. Якщо в Assets його версія без srcset, завантаж цей оригінал і заміни в обох місцях.
