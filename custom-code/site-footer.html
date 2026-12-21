@@ -13,18 +13,16 @@
 
   const reveal = (el) => {
     const delay = getDelay(el);
-    if (delay) {
-      el.style.transitionDelay = `${delay}ms`;
-      const clearDelay = (event) => {
-        if (event.target !== el) return;
-        el.style.transitionDelay = '';
-        el.removeEventListener('transitionend', clearDelay);
-        el.removeEventListener('transitioncancel', clearDelay);
-      };
-      el.addEventListener('transitionend', clearDelay);
-      el.addEventListener('transitioncancel', clearDelay);
-    }
+    if (delay) el.style.transitionDelay = `${delay}ms`;
     el.classList.remove(START_CLASS);
+    if (!delay) return;
+
+    const transitions = typeof el.getAnimations === 'function'
+      ? el.getAnimations().filter((animation) => 'transitionProperty' in animation)
+      : [];
+    Promise.allSettled(transitions.map((transition) => transition.finished)).then(() => {
+      el.style.transitionDelay = '';
+    });
   };
 
   const observer = new IntersectionObserver((entries) => {
@@ -45,8 +43,8 @@
 <script>
 (() => {
   const nav = document.querySelector('.navbar_component');
-  if (!nav || nav.dataset.scrollInit) return;
-  nav.dataset.scrollInit = '';
+  if (!nav || 'scrollInit' in nav.dataset) return;
+  nav.dataset.scrollInit = 'true';
 
   const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 50);
   update();
@@ -62,28 +60,30 @@
 
   const enhance = (toggle) => {
     const dropdown = toggle.parentElement;
-    const link = toggle.querySelector('a');
+    const link = toggle.querySelector('.navbar_dropdown-toggle-link');
     const icon = toggle.querySelector('.navbar_dropdown-icon');
-    const list = dropdown && dropdown.querySelector(':scope > .w-dropdown-list');
-    if (!link || !icon || !list || toggle.dataset.a11yInit) return;
-    toggle.dataset.a11yInit = '';
+    const list = dropdown.querySelector(':scope > .w-dropdown-list');
+    if (!link || !icon || !list || 'a11yInit' in toggle.dataset) return;
+    toggle.dataset.a11yInit = 'true';
 
     icon.setAttribute('role', 'button');
     icon.setAttribute('tabindex', '0');
     icon.setAttribute('aria-label', `Untermenü ${link.textContent.trim()}`);
     icon.setAttribute('aria-expanded', 'false');
 
+    const observer = new MutationObserver(() => sync());
     const sync = () => {
       const expanded = toggle.getAttribute('aria-expanded');
-      const controls = toggle.getAttribute('aria-controls') || list.id;
-      if (expanded !== null) icon.setAttribute('aria-expanded', expanded);
-      if (controls) icon.setAttribute('aria-controls', controls);
-      TOGGLE_ATTRS.forEach((name) => {
-        if (toggle.hasAttribute(name)) toggle.removeAttribute(name);
-      });
+      if (expanded !== null) {
+        icon.setAttribute('aria-expanded', expanded);
+        if (expanded === 'true') delete dropdown.dataset.dismissed;
+      }
+      if (list.id) icon.setAttribute('aria-controls', list.id);
+      TOGGLE_ATTRS.forEach((name) => toggle.removeAttribute(name));
+      observer.takeRecords();
     };
     sync();
-    new MutationObserver(sync).observe(toggle, { attributes: true, attributeFilter: TOGGLE_ATTRS });
+    observer.observe(toggle, { attributes: true, attributeFilter: TOGGLE_ATTRS });
 
     link.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
@@ -98,8 +98,11 @@
       if (focusInList) (isRendered(icon) ? icon : link).focus();
     });
 
-    dropdown.addEventListener('mouseleave', () => {
-      if (!dropdown.contains(document.activeElement)) delete dropdown.dataset.dismissed;
+    toggle.addEventListener('mouseenter', () => {
+      delete dropdown.dataset.dismissed;
+    });
+    dropdown.addEventListener('focusin', (event) => {
+      if (!dropdown.contains(event.relatedTarget)) delete dropdown.dataset.dismissed;
     });
     dropdown.addEventListener('focusout', (event) => {
       if (!dropdown.contains(event.relatedTarget) && !dropdown.matches(':hover')) {
@@ -109,13 +112,16 @@
   };
 
   const init = () => {
-    document.querySelectorAll('.navbar_component .w-dropdown-toggle').forEach(enhance);
+    const nav = document.querySelector('.navbar_component');
+    if (!nav) return;
+    nav.querySelectorAll('.w-dropdown-toggle').forEach(enhance);
 
+    if ('a11yInit' in nav.dataset) return;
+    nav.dataset.a11yInit = 'true';
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
-      document.querySelectorAll('.navbar_component .w-dropdown:hover').forEach((dropdown) => {
-        dropdown.dataset.dismissed = '';
-      });
+      const hovered = nav.querySelectorAll('.w-dropdown:hover:not([data-dismissed])');
+      if (hovered.length) hovered[hovered.length - 1].dataset.dismissed = '';
     });
   };
 
