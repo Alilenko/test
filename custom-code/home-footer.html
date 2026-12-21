@@ -1,60 +1,85 @@
-<script defer src="https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.js"
+<script async id="swiper-js" src="https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.js"
         integrity="sha384-rnalo01fNoZA3sGRvx+gKm85r3QtYc3t9NxUIBih/L+zZ37kxQY8Ry8lRB5+GDyQ"
         crossorigin="anonymous"></script>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
   const slider = document.querySelector('.home-hero_slider');
   if (!slider || slider.swiper) return;
 
   const section = slider.closest('.section_home-hero') || slider.parentElement;
   const nextEl = section.querySelector('.home-hero_arrow.is-next');
   const prevEl = section.querySelector('.home-hero_arrow.is-prev');
+  const control = section.querySelector('.home-hero_autoplay');
   const slideCount = slider.querySelectorAll('.home-hero_slide').length;
 
-  if (slideCount < 2 || typeof Swiper === 'undefined') {
-    [nextEl, prevEl].forEach((el) => {
+  const hideControls = () => {
+    [nextEl, prevEl, control].forEach((el) => {
       if (el) el.style.display = 'none';
     });
+  };
+
+  if (slideCount < 2) {
+    hideControls();
     return;
   }
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const autoplay = !reducedMotion;
+  const init = () => {
+    if (slider.swiper) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const swiper = new Swiper(slider, {
-    wrapperClass: 'home-hero_list',
-    slideClass: 'home-hero_slide',
-    effect: 'fade',
-    fadeEffect: { crossFade: true },
-    loop: true,
-    speed: reducedMotion ? 0 : 1000,
-    autoplay: autoplay ? { delay: 7000, disableOnInteraction: false } : false,
-    navigation: { nextEl, prevEl },
-    keyboard: { enabled: true, pageUpDown: false },
-    a11y: {
-      prevSlideMessage: 'Vorheriges Bild',
-      nextSlideMessage: 'Nächstes Bild',
-      containerRoleDescriptionMessage: 'Karussell',
-      itemRoleDescriptionMessage: 'Folie',
-    },
-  });
+    const swiper = new Swiper(slider, {
+      wrapperClass: 'home-hero_list',
+      slideClass: 'home-hero_slide',
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      loop: true,
+      speed: reducedMotion ? 0 : 1000,
+      autoplay: reducedMotion ? false : { delay: 7000, disableOnInteraction: false },
+      navigation: { nextEl, prevEl },
+      keyboard: { enabled: true, pageUpDown: false },
+      a11y: {
+        prevSlideMessage: 'Vorheriges Bild',
+        nextSlideMessage: 'Nächstes Bild',
+        containerRoleDescriptionMessage: 'Karussell',
+        itemRoleDescriptionMessage: 'Folie',
+      },
+    });
 
-  const nav = document.querySelector('.navbar_component');
-  if (nav) {
-    nav.addEventListener('focusin', () => swiper.keyboard.disable());
-    nav.addEventListener('focusout', () => swiper.keyboard.enable());
-  }
+    const nav = document.querySelector('.navbar_component');
+    if (nav) {
+      nav.addEventListener('focusin', () => swiper.keyboard.disable());
+      nav.addEventListener('focusout', () => swiper.keyboard.enable());
+    }
 
-  if (autoplay) {
+    if (reducedMotion) {
+      if (control) control.style.display = 'none';
+      return;
+    }
+
+    const setPlaying = (playing) => {
+      if (playing) swiper.autoplay.start();
+      else swiper.autoplay.stop();
+      swiper.wrapperEl.setAttribute('aria-live', playing ? 'off' : 'polite');
+      if (control) {
+        control.classList.toggle('is-paused', !playing);
+        control.setAttribute('aria-label', playing ? 'Automatische Wiedergabe anhalten' : 'Automatische Wiedergabe starten');
+      }
+    };
+    setPlaying(true);
+
+    if (control) control.addEventListener('click', () => setPlaying(!swiper.autoplay.running));
     section.addEventListener('focusin', (event) => {
-      if (event.target.matches(':focus-visible')) swiper.autoplay.stop();
+      if (event.target !== control && swiper.autoplay.running && event.target.matches(':focus-visible')) setPlaying(false);
     });
-    section.addEventListener('focusout', (event) => {
-      if (!section.contains(event.relatedTarget) && !swiper.autoplay.running) swiper.autoplay.start();
-    });
-  }
-});
+  };
+
+  if (typeof Swiper !== 'undefined') init();
+  else document.getElementById('swiper-js')?.addEventListener('load', init);
+  window.addEventListener('load', () => {
+    if (!slider.swiper) hideControls();
+  });
+})();
 </script>
 
 <script>
@@ -63,6 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!points.length) return;
 
   let openPoint = null;
+  let openMarker = null;
 
   const toPercent = (value) => {
     const number = Number.parseFloat(value);
@@ -72,13 +98,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const close = () => {
     if (!openPoint) return;
     openPoint.classList.remove('is-open');
-    openPoint.querySelector('.home-map_marker').setAttribute('aria-expanded', 'false');
+    openMarker.setAttribute('aria-expanded', 'false');
     openPoint = null;
+    openMarker = null;
   };
 
   const open = (point, marker) => {
     close();
     openPoint = point;
+    openMarker = marker;
     point.classList.add('is-open');
     marker.setAttribute('aria-expanded', 'true');
   };
@@ -126,9 +154,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (event.key !== 'Escape') return;
     const active = document.activeElement;
     const focusPoint = active && active.closest ? active.closest('.home-map_poi') : null;
-    const targets = new Set([openPoint, focusPoint, ...points.filter((point) => point.matches(':hover'))]);
-    targets.delete(null);
-    if (!targets.size) return;
+    const targets = points.filter((point) => point === openPoint || point === focusPoint || point.matches(':hover'));
+    if (!targets.length) return;
 
     targets.forEach((point) => {
       point.dataset.dismissed = '';
@@ -157,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     items.forEach((item, i) => {
       item.addEventListener('click', (event) => {
-        if (mobile.matches || i === current) return;
+        if (mobile.matches || i === current || event.ctrlKey || event.metaKey || event.shiftKey) return;
         event.preventDefault();
         setActive(i);
       });
