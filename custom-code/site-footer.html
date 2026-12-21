@@ -1,0 +1,94 @@
+<!-- Site settings → Custom code → Footer code (before </body>) -->
+
+<!-- Scroll animations: .animate-zoom-in / .animate-fade-in / .animate-fade-in-up
+     optional data-animate-delay="200" (ms). Styles live in the Global / Styles embed. -->
+<script>
+(() => {
+  const selector = '.animate-zoom-in, .animate-fade-in, .animate-fade-in-up';
+  const startClass = 'is-animate-start';
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const elements = document.querySelectorAll(selector);
+  if (!elements.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      observer.unobserve(el);
+      const delay = parseInt(el.getAttribute('data-animate-delay'), 10) || 0;
+      void el.offsetWidth;
+      if (delay) el.style.transitionDelay = `${delay}ms`;
+      el.classList.remove(startClass);
+      setTimeout(() => { el.style.transitionDelay = ''; }, delay + 2100);
+    });
+  }, { threshold: 0 });
+
+  elements.forEach((el) => {
+    el.classList.add(startClass);
+    observer.observe(el);
+  });
+})();
+</script>
+
+<!-- Navbar: .is-scrolled after 50px of scrolling (styles in Global / Styles) -->
+<script>
+(() => {
+  const nav = document.querySelector('.navbar_component');
+  if (!nav) return;
+  const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 50);
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+})();
+</script>
+
+<!-- Navbar accessibility: the parent text is a plain link, the "+" icon is the submenu button;
+     a click on the dark mobile backdrop closes the menu -->
+<script>
+(() => {
+  const init = () => {
+    document.querySelectorAll('.navbar_component .w-dropdown-toggle').forEach((toggle) => {
+      const link = toggle.querySelector('a');
+      const icon = toggle.querySelector('.navbar_dropdown-icon');
+      if (!link || !icon || toggle.dataset.a11y) return;
+      toggle.dataset.a11y = '1';
+
+      const listId = toggle.getAttribute('aria-controls');
+      ['role', 'tabindex', 'aria-haspopup', 'aria-expanded', 'aria-controls']
+        .forEach((name) => toggle.removeAttribute(name));
+
+      icon.setAttribute('role', 'button');
+      icon.setAttribute('tabindex', '0');
+      icon.setAttribute('aria-label', `Untermenü ${link.textContent.trim()}`);
+      if (listId) icon.setAttribute('aria-controls', listId);
+
+      const syncExpanded = () => {
+        icon.setAttribute('aria-expanded', toggle.classList.contains('w--open') ? 'true' : 'false');
+      };
+      syncExpanded();
+      new MutationObserver(syncExpanded).observe(toggle, { attributes: true, attributeFilter: ['class'] });
+
+      link.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') e.stopPropagation();
+      });
+      toggle.parentNode.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setTimeout(() => link.focus());
+      });
+    });
+
+    document.querySelectorAll('.navbar_component').forEach((nav) => {
+      if (nav.dataset.backdrop) return;
+      nav.dataset.backdrop = '1';
+      nav.addEventListener('click', (e) => {
+        if (e.target !== nav) return;
+        const button = nav.querySelector('.w-nav-button.w--open');
+        if (button) button.click();
+      });
+    });
+  };
+
+  window.Webflow = window.Webflow || [];
+  window.Webflow.push(() => setTimeout(init));
+})();
+</script>

@@ -1,0 +1,118 @@
+<!-- Home page → Page settings → Custom code → Before </body> tag
+     (the Inside <head> tag field keeps: <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>) -->
+
+<!-- Swiper 14.5.0 -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.js"
+        integrity="sha384-rnalo01fNoZA3sGRvx+gKm85r3QtYc3t9NxUIBih/L+zZ37kxQY8Ry8lRB5+GDyQ"
+        crossorigin="anonymous"></script>
+
+<!-- Hero slider (CMS "Home Slides") -->
+<script>
+window.addEventListener('load', () => {
+  const slider = document.querySelector('.home-hero_slider');
+  if (!slider || typeof Swiper === 'undefined') return;
+
+  const section = slider.closest('.section_home-hero') || document;
+  const slideCount = slider.querySelectorAll('.home-hero_slide').length;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  new Swiper(slider, {
+    wrapperClass: 'home-hero_list',
+    slideClass: 'home-hero_slide',
+    effect: 'fade',
+    fadeEffect: { crossFade: true },
+    loop: slideCount > 1,
+    speed: reducedMotion ? 0 : 1000,
+    autoplay: slideCount > 1 && !reducedMotion ? { delay: 7000, disableOnInteraction: false } : false,
+    navigation: {
+      nextEl: section.querySelector('.home-hero_arrow.is-next'),
+      prevEl: section.querySelector('.home-hero_arrow.is-prev'),
+    },
+    keyboard: { enabled: true },
+    a11y: { enabled: true, prevSlideMessage: 'Vorheriges Bild', nextSlideMessage: 'Nächstes Bild' },
+    watchOverflow: true,
+  });
+});
+</script>
+
+<!-- Home map (CMS "Orte & Berge"): positions from data-x / data-y, tooltips open on click -->
+<script>
+(() => {
+  const points = document.querySelectorAll('.home-map_poi');
+  if (!points.length) return;
+
+  const closeAll = () => {
+    points.forEach((point) => {
+      point.classList.remove('is-open');
+      const marker = point.querySelector('.home-map_marker');
+      if (marker) marker.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  points.forEach((point) => {
+    const x = parseFloat(point.getAttribute('data-x'));
+    const y = parseFloat(point.getAttribute('data-y'));
+    if (!Number.isNaN(x)) point.style.left = `${x}%`;
+    if (!Number.isNaN(y)) point.style.top = `${y}%`;
+
+    const marker = point.querySelector('.home-map_marker');
+    if (!marker) return;
+    marker.setAttribute('aria-expanded', 'false');
+    marker.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !point.classList.contains('is-open');
+      closeAll();
+      if (willOpen) {
+        point.classList.add('is-open');
+        marker.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.home-map_poi')) closeAll();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    closeAll();
+    const active = document.activeElement;
+    if (active && active.closest && active.closest('.home-map_poi')) active.blur();
+  });
+})();
+</script>
+
+<!-- Home steps (Erlebnisse / Region / Unterkünfte cards): first click opens a card on desktop -->
+<script>
+(() => {
+  const mobile = window.matchMedia('(max-width: 767px)');
+
+  document.querySelectorAll('.home-steps_component').forEach((component) => {
+    const items = Array.from(component.querySelectorAll('.home-steps_item'));
+    let current = 0;
+
+    const setActive = (index) => {
+      current = index;
+      items.forEach((item, i) => item.classList.toggle('is-after', i > index));
+    };
+
+    items.forEach((item, i) => {
+      item.addEventListener('click', (e) => {
+        if (mobile.matches || current === i) return;
+        e.preventDefault();
+        setActive(i);
+      });
+      item.addEventListener('focusin', (e) => {
+        if (mobile.matches || current === i) return;
+        const target = e.target;
+        if (target.matches && target.matches(':focus-visible')) {
+          setActive(i);
+          component.scrollLeft = 0;
+        }
+      });
+    });
+
+    setActive(0);
+    component.addEventListener('scroll', () => { component.scrollLeft = 0; });
+  });
+})();
+</script>
