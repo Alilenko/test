@@ -28,6 +28,8 @@
     if (slider.swiper) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    slider.querySelector('.home-hero_list')?.removeAttribute('role');
+
     const swiper = new Swiper(slider, {
       wrapperClass: 'home-hero_list',
       slideClass: 'home-hero_slide',
