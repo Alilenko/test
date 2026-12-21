@@ -1,6 +1,7 @@
 <script>
 (() => {
   const START_CLASS = 'is-animate-start';
+  const FROM_CLASS = 'is-animate-from';
   const elements = document.querySelectorAll('.animate-zoom-in, .animate-fade-in, .animate-fade-in-up');
 
   if (!elements.length || !('IntersectionObserver' in window)) return;
@@ -13,8 +14,10 @@
 
   const reveal = (el) => {
     const delay = getDelay(el);
+    el.classList.add(FROM_CLASS);
+    void getComputedStyle(el).transform;
     if (delay) el.style.transitionDelay = `${delay}ms`;
-    el.classList.remove(START_CLASS);
+    el.classList.remove(START_CLASS, FROM_CLASS);
     if (!delay) return;
     void getComputedStyle(el).opacity;
     el.style.transitionDelay = '';
