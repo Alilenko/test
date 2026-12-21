@@ -106,17 +106,40 @@
       if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
     });
 
-    // Webflow closes the dropdown on Escape and focuses the toggle wrapper, which is no longer
-    // focusable. Move focus to the submenu button (mobile) or the parent link (desktop, icon hidden).
+    // Escape: Webflow closes a dropdown it opened and focuses the toggle wrapper, which is no longer
+    // focusable, so focus moves to the submenu button (mobile) or the parent link (desktop, icon
+    // hidden). On desktop the list is also shown by CSS on :hover / :focus-within; data-dismissed
+    // hides it (Global / Styles) until both pointer and focus have left the dropdown.
     dropdown.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !list.contains(document.activeElement)) return;
-      event.stopPropagation(); // an outer dropdown must not take the focus again
-      (isRendered(icon) ? icon : link).focus();
+      if (event.key !== 'Escape') return;
+      const focusInList = list.contains(document.activeElement);
+      if (!focusInList && !isRendered(list)) return; // nothing open here: let the navbar handle it
+      event.stopPropagation(); // an outer dropdown must not react to the same Escape
+      dropdown.dataset.dismissed = '';
+      if (focusInList) (isRendered(icon) ? icon : link).focus();
+    });
+
+    dropdown.addEventListener('mouseleave', () => {
+      if (!dropdown.contains(document.activeElement)) delete dropdown.dataset.dismissed;
+    });
+    dropdown.addEventListener('focusout', (event) => {
+      if (!dropdown.contains(event.relatedTarget) && !dropdown.matches(':hover')) {
+        delete dropdown.dataset.dismissed;
+      }
     });
   };
 
   const init = () => {
     document.querySelectorAll('.navbar_component .w-dropdown-toggle').forEach(enhance);
+
+    // Escape also hides a list revealed only by hover while focus is elsewhere (WCAG 1.4.13).
+    // Escapes from inside a dropdown are handled above and do not reach the document.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      document.querySelectorAll('.navbar_component .w-dropdown:hover').forEach((dropdown) => {
+        dropdown.dataset.dismissed = '';
+      });
+    });
   };
 
   // Run after Webflow's dropdown module has set up the toggles.
