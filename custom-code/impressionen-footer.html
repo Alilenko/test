@@ -1,0 +1,62 @@
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const items = Array.from(document.querySelectorAll('.impressionen_item'));
+  const dialog = document.querySelector('.impressionen_lightbox');
+  if (!items.length || !dialog || typeof dialog.showModal !== 'function') return;
+
+  const image = dialog.querySelector('.impressionen_lightbox-image');
+  let index = 0;
+  let touchStartX = 0;
+
+  const show = (next) => {
+    index = (next + items.length) % items.length;
+    const source = items[index].querySelector('img');
+    if (!source) return;
+    image.removeAttribute('srcset');
+    image.src = source.currentSrc || source.src;
+    if (source.srcset) image.srcset = source.srcset;
+    image.alt = source.alt;
+  };
+
+  const open = (start) => {
+    show(start);
+    dialog.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  };
+
+  items.forEach((item, i) => {
+    item.addEventListener('click', () => open(i));
+  });
+
+  dialog.addEventListener('click', (event) => {
+    const action = event.target.closest('[data-lightbox]');
+    if (action) {
+      const type = action.dataset.lightbox;
+      if (type === 'prev') show(index - 1);
+      if (type === 'next') show(index + 1);
+      if (type === 'close') dialog.close();
+      return;
+    }
+    if (event.target !== image) dialog.close();
+  });
+
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') show(index - 1);
+    if (event.key === 'ArrowRight') show(index + 1);
+  });
+
+  dialog.addEventListener('touchstart', (event) => {
+    touchStartX = event.changedTouches[0].clientX;
+  }, { passive: true });
+
+  dialog.addEventListener('touchend', (event) => {
+    const distance = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(distance) > 50) show(index + (distance < 0 ? 1 : -1));
+  }, { passive: true });
+
+  dialog.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    items[index].focus();
+  });
+});
+</script>
