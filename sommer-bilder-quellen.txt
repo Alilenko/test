@@ -40,3 +40,17 @@ natur/hero-dreisessel-gesteinsformation.jpg https://www.dreilaendereck-bayerisch
 natur/verlassenes-dorf-leopoldsreut.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/verlassenes-dorf-leopoldsreut.jpg
 natur/bischofsreuter-waldhufen.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/bischofsreuter-waldhufen-haidel-1.jpg
 natur/wimmerkanal-tafel.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2022/01/hinterschmiding-trift-Tafel-Wimmerkanal.jpg
+ausflugsziele/hero.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/09/dreilaendereck-bayerischer-wald_ausflugsziele-naehe_1920x1200.jpg
+ausflugsziele/herz-weiss.png https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/02/arge-dreilaendereck_herz-white_bg-image_1200px.png
+ausflugsziele/passau-1.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/ausflugsziel-drei-fluesse-stadt-passau.jpg
+ausflugsziele/passau-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/ausflugsziel-stadt-passau.jpg
+ausflugsziele/nationalpark-1.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/baumwipfelpfad-nationalpark-bayerischer-wald-neuschoenau.jpg
+ausflugsziele/nationalpark-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/baumwipfelpfad-ausflug-nationalpark-bayerischer-wald-baumei.jpg
+ausflugsziele/linz.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/stadt-linz.jpg
+ausflugsziele/schaerding-1.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/ausflugsziel-stadt-schaerding.jpg
+ausflugsziele/schaerding-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/stadt-schaerdings-tagesausflug.jpg
+ausflugsziele/schaerding-3.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/stadt-schaerding.jpg
+ausflugsziele/krumau-1.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/stadt-krumau.jpg
+ausflugsziele/krumau-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/tagesausflug-krumau-tschechien.jpg
+ausflugsziele/budweis-1.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/ausflugsziel-stadt-budweis.jpg
+ausflugsziele/budweis-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/stadt-budweis.jpg
