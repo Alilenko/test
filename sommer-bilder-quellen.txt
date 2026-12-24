@@ -54,3 +54,10 @@ ausflugsziele/krumau-1.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-con
 ausflugsziele/krumau-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/tagesausflug-krumau-tschechien.jpg
 ausflugsziele/budweis-1.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/ausflugsziel-stadt-budweis.jpg
 ausflugsziele/budweis-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/stadt-budweis.jpg
+kulinarik/hero.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/genuss-hoch-drei-dreilaendereck-bayerischer-wald.jpg
+kulinarik/kulinarik-01.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/kulinarik-bayerischer-wald-01_1920x1280.jpg
+kulinarik/kulinarik-06.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/kulinarik-bayerischer-wald-06_1920x1280.jpg
+kulinarik/kulinarik-02.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/kulinarik-bayerischer-wald-02_1920x1280.jpg
+kulinarik/kulinarik-03.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/kulinarik-bayerischer-wald-03_1920x1280.jpg
+kulinarik/kulinarik-04.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/kulinarik-bayerischer-wald-04_1920x1280.jpg
+kulinarik/kulinarik-05.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/kulinarik-bayerischer-wald-05_1920x1280.jpg
