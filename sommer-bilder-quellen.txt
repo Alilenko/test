@@ -9,3 +9,7 @@ radfahren/mountainbiken-sprung.jpg https://www.dreilaendereck-bayerischer-wald.d
 radfahren/radurlaub-familie-waldstrasse.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/radurlaub-bayerischer-wald_01_1920x1280.jpg
 radfahren/radurlaub-kiesstrasse.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/radurlaub-bayerischer-wald_03_1920x1280.jpg
 radfahren/radurlaub-karte.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/radurlaub-bayerischer-wald_02_1920x1280.jpg
+reiten-hero.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/pferdestall-bayerischer-wald.jpg
+reiten-1.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/reiten-bayerischer-wald_01_1920x1280.jpg
+reiten-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/reiten-bayerischer-wald_02_1920x1280.jpg
+reiten-3.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/reiten-bayerischer-wald_03_1920x1280.jpg
