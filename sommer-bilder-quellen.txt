@@ -36,3 +36,7 @@ themenwege/steig-der-artenvielfalt.jpg https://www.dreilaendereck-bayerischer-wa
 wandern/hero-blick-dreisessel-ins-tal.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/02/dreilanedereck-bayerischer-wald_blick-dreisessel-ins-tal_1920x1440.jpg
 wandern/familie-aufstieg-dreisessel.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/02/dreilanedereck-bayerischer-wald_wandern-dreisessel-familie-aufstieg_1920x1080.jpg
 wandern/familie-sitzend-stein.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/02/dreilanedereck-bayerischer-wald_wandern-dreisessel-familie-sitzend-stein_1920x1080.jpg
+natur/hero-dreisessel-gesteinsformation.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/02/dreisessel-gesteinsformation_page-intro_1920x1080-1.jpg
+natur/verlassenes-dorf-leopoldsreut.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/verlassenes-dorf-leopoldsreut.jpg
+natur/bischofsreuter-waldhufen.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/bischofsreuter-waldhufen-haidel-1.jpg
+natur/wimmerkanal-tafel.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2022/01/hinterschmiding-trift-Tafel-Wimmerkanal.jpg
