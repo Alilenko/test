@@ -36,3 +36,10 @@
 - «sich gut auf **dem** Weg machen» → «auf den Weg».
 - «Das **beste** dabei» → «Das Beste».
 - «Hier **findest du**» — звертання на «du», решта сторінки на «Sie».
+
+## Radfahren & Radurlaub (/sommer/radfahren-radurlaub)
+- Підзаголовок hero: «**Moutainbike**- und Radurlaub» → «Mountainbike».
+- Вступ: «Radl **́n**» (дивний символ замість апострофа) → «Radl’n»; «**Dreiläendereck**» → «Dreiländereck»; кома «schönere Art**,** ein Land zu erkunden».
+- Перевага «Radl’n für **Jeden**» → «jeden»; «Familienfr. Radwege» — скорочення.
+- «Adalbert Stifter Radweg» → «Adalbert-Stifter-Radweg».
+- Alt фото: «eines **Mountainbiker** der» → «Mountainbikers, der».

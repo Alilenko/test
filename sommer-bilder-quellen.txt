@@ -2,3 +2,10 @@ nordic-walking/nordic-walking-dreilaendereck-bayerischer-wald.jpg https://www.dr
 nordic-walking/nordic-walking-schuhe.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/nordic-walking-bayerischer-wald_03_1920x1280.jpg
 nordic-walking/nordic-walking-zwei-frauen.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/nordic-walking-bayerischer-wald_02_1920x1280.jpg
 nordic-walking/nordic-walking-stoecke.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/nordic-walking-bayerischer-wald_01_1920x1280.jpg
+radfahren/radfahren-dreilaendereck-bayerischer-wald.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2022/01/radfahren-im-dreilaendereck-bayerischer-wald-adalbert-stifter-radweg-scaled.jpg
+radfahren/mountainbiken-zwei-maenner.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/mountainbiken-bayerischer-wald_01_1920x1280.jpg
+radfahren/mountainbiken-pfuetze.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/mountainbiken-bayerischer-wald_03_1920x1280.jpg
+radfahren/mountainbiken-sprung.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/mountainbiken-bayerischer-wald_02_1920x1280.jpg
+radfahren/radurlaub-familie-waldstrasse.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/radurlaub-bayerischer-wald_01_1920x1280.jpg
+radfahren/radurlaub-kiesstrasse.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/radurlaub-bayerischer-wald_03_1920x1280.jpg
+radfahren/radurlaub-karte.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/radurlaub-bayerischer-wald_02_1920x1280.jpg
