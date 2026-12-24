@@ -61,3 +61,7 @@ kulinarik/kulinarik-02.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-con
 kulinarik/kulinarik-03.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/kulinarik-bayerischer-wald-03_1920x1280.jpg
 kulinarik/kulinarik-04.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/kulinarik-bayerischer-wald-04_1920x1280.jpg
 kulinarik/kulinarik-05.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/kulinarik-bayerischer-wald-05_1920x1280.jpg
+kultur/hero.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2022/01/adalbert-stifter-museum-neureichenau-rosenberger-gut.jpg
+kultur/museum-1.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/museum-stifter-neureichenau-dreilaendereck-bayerischer-wald.jpg
+kultur/museum-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/museum-stifter-neureichenau-1.jpg
+kultur/museum-3.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/museum-adalbert-stifter-neureichenau.jpg
