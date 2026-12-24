@@ -27,3 +27,7 @@ spielplaetze/sinnesstreifzug.jpg https://www.dreilaendereck-bayerischer-wald.de/
 spielplaetze/rutsche.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/spielplaetze-sommerspass-bayerischer-wald_01_1920x1280.jpg
 spielplaetze/schaukel.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/spielplaetze-sommerspass-bayerischer-wald_03_1920x1280.jpg
 spielplaetze/wippe.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/spielplaetze-sommerspass-bayerischer-wald_02_1920x1280.jpg
+spielplaetze/maerchenwald-spielplatz.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/spielplatz-maerchenwald-bischofsreut.jpg
+spielplaetze/waldstreifzug-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/wald-streifzug-spielplatz-neureichenau-2.jpg
+spielplaetze/waldstreifzug-3.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/wald-streifzug-spielplatz-neureichenau-1.jpg
+spielplaetze/sinnesstreifzug-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/spielplatz-sinnes-streifzug-neureichenau-1.jpg
