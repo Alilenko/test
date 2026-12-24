@@ -33,3 +33,6 @@ spielplaetze/waldstreifzug-3.jpg https://www.dreilaendereck-bayerischer-wald.de/
 spielplaetze/sinnesstreifzug-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/spielplatz-sinnes-streifzug-neureichenau-1.jpg
 themenwege/hero.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/02/dreilaendereck_wandern-am-haidel-familie-kind_1920x1080.jpg
 themenwege/steig-der-artenvielfalt.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/steig-der-artenvielfalt-themensteig.jpg
+wandern/hero-blick-dreisessel-ins-tal.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/02/dreilanedereck-bayerischer-wald_blick-dreisessel-ins-tal_1920x1440.jpg
+wandern/familie-aufstieg-dreisessel.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/02/dreilanedereck-bayerischer-wald_wandern-dreisessel-familie-aufstieg_1920x1080.jpg
+wandern/familie-sitzend-stein.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/02/dreilanedereck-bayerischer-wald_wandern-dreisessel-familie-sitzend-stein_1920x1080.jpg
