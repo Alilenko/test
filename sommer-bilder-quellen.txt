@@ -31,3 +31,5 @@ spielplaetze/maerchenwald-spielplatz.jpg https://www.dreilaendereck-bayerischer-
 spielplaetze/waldstreifzug-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/wald-streifzug-spielplatz-neureichenau-2.jpg
 spielplaetze/waldstreifzug-3.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/wald-streifzug-spielplatz-neureichenau-1.jpg
 spielplaetze/sinnesstreifzug-2.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/spielplatz-sinnes-streifzug-neureichenau-1.jpg
+themenwege/hero.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/02/dreilaendereck_wandern-am-haidel-familie-kind_1920x1080.jpg
+themenwege/steig-der-artenvielfalt.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/steig-der-artenvielfalt-themensteig.jpg
