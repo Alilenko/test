@@ -13,3 +13,17 @@ reiten/reiten-hero-pferdestall.jpg https://www.dreilaendereck-bayerischer-wald.d
 reiten/reiten-maedchen-pferd.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/reiten-bayerischer-wald_01_1920x1280.jpg
 reiten/reiten-hoftor.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/reiten-bayerischer-wald_02_1920x1280.jpg
 reiten/reiten-uebungsplatz.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/reiten-bayerischer-wald_03_1920x1280.jpg
+spielplaetze/spielplaetze-hero.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/kinder-spielplatz-dreilaendereck-bayerischer-wald.jpg
+spielplaetze/maerchenwald-bischofsreut.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/maerchenwald-bischofsreut.jpg
+spielplaetze/schmidinger-mitte.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2022/01/spielplatz-Schmidinger-Mitte-neu-1.jpg
+spielplaetze/sonndorfer-siedlung.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2022/01/spielplatz-Sonndorfer-Siedlung.jpg
+spielplaetze/sonndorf.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2022/01/spielplatz-Sonndorf.jpg
+spielplaetze/hofreutstrasse.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2022/01/spielplatz-hinterschmiding-Hofreutstr-neu.jpg
+spielplaetze/vorderschmiding.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2022/01/spielplatz-Vorderschmiding.jpg
+spielplaetze/herzogsreut.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2022/01/spielplatz-Herzogsreut-neu.jpg
+spielplaetze/junge-spielturm.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/elementor/thumbs/kinder-spielplatz-bayerischer-wald-pigker1pdk1aa9jd19vq9nzf019o9cbzrw164ul7i8.jpg
+spielplaetze/waldstreifzug.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/wald-streifzug-spielplatz-neureichenau.jpg
+spielplaetze/sinnesstreifzug.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2021/11/spielplatz-sinnes-streifzug-neureichenau.jpg
+spielplaetze/rutsche.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/spielplaetze-sommerspass-bayerischer-wald_01_1920x1280.jpg
+spielplaetze/schaukel.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/spielplaetze-sommerspass-bayerischer-wald_03_1920x1280.jpg
+spielplaetze/wippe.jpg https://www.dreilaendereck-bayerischer-wald.de/wp-content/uploads/2025/07/spielplaetze-sommerspass-bayerischer-wald_02_1920x1280.jpg
